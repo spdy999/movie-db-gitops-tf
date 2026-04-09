@@ -15,7 +15,7 @@ spec:
         # --- CRDs ---
         # Set true once (first install), false after.
         crds:
-          enabled: false
+          enabled: true
         alertmanager:
           alertmanagerSpec:
             storageSpec: {} # use ephemeral emptyDir
@@ -28,52 +28,52 @@ spec:
             enabled: false
         kube-state-metrics:
           enabled: true
-        # # --- CRDs ---
-        # # Set true once (first install), false after.
-        # crds:
-        #   enabled: false
-        #
-        # # --- Grafana ---
-        # grafana:
-        #   adminUser: admin
-        #   adminPassword: admin
-        #   service:
-        #     type: ClusterIP
-        #
-        # # --- Prometheus ---
-        # prometheus:
-        #   prometheusSpec:
-        #     retention: 2d
-        #     storage:
-        #       volumeClaimTemplate:
-        #         spec:
-        #           accessModes: ["ReadWriteOnce"]
-        #           resources:
-        #             requests:
-        #               storage: 2Gi
-        #           storageClassName: local-path
-        #
-        # # --- Alertmanager ---
-        # alertmanager:
-        #   alertmanagerSpec:
-        #     storage: {}
-        #     portName: web
-        #
-        # # --- Node Exporter / Metrics ---
-        # prometheus-node-exporter:
-        #   hostNetwork: false
-        #   hostPort: false
-        #
-        # kube-state-metrics:
-        #   enabled: true
-        #
-        # # --- Operator ---
-        # prometheusOperator:
-        #   createCustomResource: true
-        #   admissionWebhooks:
-        #     enabled: true
-        #     patch:
-        #       enabled: true
+        # --- CRDs ---
+        # Set true once (first install), false after.
+        crds:
+          enabled: true
+
+        # --- Grafana ---
+        grafana:
+          adminUser: admin
+          adminPassword: admin
+          service:
+            type: ClusterIP
+
+        # --- Prometheus ---
+        prometheus:
+          prometheusSpec:
+            retention: 2d
+            storage:
+              volumeClaimTemplate:
+                spec:
+                  accessModes: ["ReadWriteOnce"]
+                  resources:
+                    requests:
+                      storage: 2Gi
+                  storageClassName: local-path
+
+        # --- Alertmanager ---
+        alertmanager:
+          alertmanagerSpec:
+            storage: {}
+            portName: web
+
+        # --- Node Exporter / Metrics ---
+        prometheus-node-exporter:
+          hostNetwork: false
+          hostPort: false
+
+        kube-state-metrics:
+          enabled: true
+
+        # --- Operator ---
+        prometheusOperator:
+          createCustomResource: true
+          admissionWebhooks:
+            enabled: true
+            patch:
+              enabled: true
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
