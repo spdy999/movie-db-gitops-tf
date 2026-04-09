@@ -16,25 +16,35 @@ spec:
         # Set true once (first install), false after.
         crds:
           enabled: false
+
         alertmanager:
           alertmanagerSpec:
-            storageSpec: {} # use ephemeral emptyDir
+            livenessProbe:
+              initialDelaySeconds: 60  # Fixed: camelCase
+              periodSeconds: 15       # Fixed: camelCase
+              failureThreshold: 10
+            readinessProbe:
+              initialDelaySeconds: 60  # Fixed: camelCase
+              periodSeconds: 15       # Fixed: camelCase
+              failureThreshold: 10
+            storageSpec: {}
+            portName: web
+
         prometheus:
           prometheusSpec:
-            storageSpec: {} # use ephemeral emptyDir
+            retention: 2d
+            storage:
+              volumeClaimTemplate:
+                spec:
+                  accessModes: ["ReadWriteOnce"]
+                  resources:
+                    requests:
+                      storage: 2Gi
+                  storageClassName: local-path
 
         grafana:
           persistence:
             enabled: false
-        kube-state-metrics:
-          enabled: true
-        # --- CRDs ---
-        # Set true once (first install), false after.
-        crds:
-          enabled: false
-
-        # --- Grafana ---
-        grafana:
           adminUser: admin
           adminPassword: admin
           service:
@@ -48,29 +58,6 @@ spec:
                   url: postgres.movie-db.svc.cluster.local:5432
                   database: moviedb
                   user: movie
-                  # secureJsonData:
-                  #   password: postgres
-                  # jsonData:
-                  #   sslmode: disable
-
-        # --- Prometheus ---
-        prometheus:
-          prometheusSpec:
-            retention: 2d
-            storage:
-              volumeClaimTemplate:
-                spec:
-                  accessModes: ["ReadWriteOnce"]
-                  resources:
-                    requests:
-                      storage: 2Gi
-                  storageClassName: local-path
-
-        # --- Alertmanager ---
-        alertmanager:
-          alertmanagerSpec:
-            storage: {}
-            portName: web
 
         # --- Node Exporter / Metrics ---
         prometheus-node-exporter:
