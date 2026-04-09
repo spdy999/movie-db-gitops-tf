@@ -15,7 +15,7 @@ spec:
         # --- CRDs ---
         # Set true once (first install), false after.
         crds:
-          enabled: true
+          enabled: false
         alertmanager:
           alertmanagerSpec:
             storageSpec: {} # use ephemeral emptyDir
@@ -31,7 +31,7 @@ spec:
         # --- CRDs ---
         # Set true once (first install), false after.
         crds:
-          enabled: true
+          enabled: false
 
         # --- Grafana ---
         grafana:
