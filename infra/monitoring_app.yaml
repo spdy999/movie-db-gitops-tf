@@ -39,6 +39,19 @@ spec:
           adminPassword: admin
           service:
             type: ClusterIP
+          datasources:
+            datasources.yaml:
+              apiVersion: 1
+              datasources:
+                - name: PostgreSQL
+                  type: postgres
+                  url: postgres.movie-db.svc.cluster.local:5432
+                  database: moviedb
+                  user: movie
+                  # secureJsonData:
+                  #   password: postgres
+                  # jsonData:
+                  #   sslmode: disable
 
         # --- Prometheus ---
         prometheus:
