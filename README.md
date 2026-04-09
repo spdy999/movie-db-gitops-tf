@@ -81,3 +81,7 @@ scripts/
 
 - Images are local: `moviedb-backend:dev` and `nginx:alpine` (from Docker Hub). You can push to a registry and update `values.yaml` if desired.
 - To persist Postgres: install a local provisioner (e.g., `rancher/local-path-provisioner`) and change the Helm template to use a PVC.
+
+---
+## Troubleshoot
+- statefulset alertmanager keep restarting: https://prometheus-operator.dev/docs/platform/troubleshooting/#prometheusalertmanager-pods-stuck-in-terminating-loop-with-healthy-start-up-logs
